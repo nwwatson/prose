@@ -72,6 +72,7 @@ end
 
 class ActionDispatch::IntegrationTest
   include ApiHelper
+  include OauthHelper
 
   def sign_in(user)
     post admin_session_path, params: { email: user.email, password: "P@ssw0rd!Strong1" }

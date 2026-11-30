@@ -126,6 +126,8 @@ es:
       membership_tier: "nivel de membresía"
       navigation_item: "enlace"
       newsletter: "boletín"
+      oauth_authorization_code: "código de autorización OAuth"
+      oauth_client: "cliente OAuth"
       page: "página"
       passkey: "llave de acceso"
       post: "artículo"
@@ -143,6 +145,11 @@ es:
       api_token:
         name: "Nombre"
         token_digest: "Resumen del token"
+        expires_at: "Caduca el"
+        oauth_client: "Cliente OAuth"
+        refresh_token_digest: "Resumen del token de actualización"
+        refresh_token_expires_at: "El token de actualización caduca el"
+        resource: "Recurso"
         token_prefix: "Prefijo del token"
         user: "Usuario"
       category:
@@ -202,6 +209,18 @@ es:
         preheader_text: "Texto de vista previa"
         scheduled_for: "Programado para"
         user: "Usuario"
+      oauth_authorization_code:
+        code_challenge: "Desafío de código"
+        code_digest: "Resumen del código"
+        expires_at: "Caduca el"
+        oauth_client: "Cliente OAuth"
+        redirect_uri: "URI de redirección"
+        user: "Usuario"
+      oauth_client:
+        client_id: "ID de cliente"
+        name: "Nombre"
+        redirect_uris: "URI de redirección"
+        registration_type: "Tipo de registro"
       page:
         title: "Título"
         slug: "Slug"
@@ -566,6 +585,22 @@ es:
     search_placeholder: "Buscar o crear etiquetas..."
     create_html: "Crear \"%{label}\""
 
+  oauth:
+    authorizations:
+      new:
+        title: "Permitir acceso"
+        heading: "¿Permitir que %{client} acceda a tu blog?"
+        body: "%{client} podrá leer, crear, editar, publicar y eliminar entradas en %{site} en tu nombre, y subir archivos."
+        signed_in_as: "Sesión iniciada como"
+        redirects_to: "Volverás a"
+        loopback_warning: "Esta aplicación solo vuelve a una dirección de tu propio ordenador. Permítelo solo si iniciaste esta conexión desde una aplicación que se ejecuta en este ordenador."
+        revoke_hint: "Puedes desconectarla en cualquier momento en Tokens de API."
+        allow: "Permitir"
+        deny: "Denegar"
+      error:
+        title: "Esta solicitud de conexión no se puede usar"
+        invalid_client: "No se reconoce la aplicación que solicita acceso o no se pudieron cargar sus datos. Vuelve a iniciar la conexión desde la aplicación."
+        invalid_redirect_uri: "La aplicación pidió volver a una dirección que no registró. Vuelve a iniciar la conexión desde la aplicación."
   admin:
     sessions:
       new:
@@ -903,6 +938,8 @@ es:
         revoke: "Revocar"
         revoke_confirm: "¿Revocar este token? Las aplicaciones que lo usen perderán acceso."
         no_tokens: "Aún no hay tokens de API. Crea uno para conectar Claude Desktop u otros clientes MCP."
+        connector: "Conector"
+        expired: "Caducado"
     webhooks:
       index:
         title: "Webhooks"

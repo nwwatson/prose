@@ -2,6 +2,35 @@
 
 This guide explains how to connect Claude Desktop, Claude Code, or any MCP client to your Prose blog.
 
+## Quickest: add Prose as a claude.ai connector (OAuth)
+
+Prose is an OAuth 2.1 authorization server for its own MCP endpoint, so Claude can connect with a
+sign-in instead of a pasted token. A connector works everywhere you use Claude: claude.ai, the desktop
+and mobile apps, and artifacts that call connectors.
+
+1. In Claude, open **Settings → Connectors → Add custom connector**.
+2. Enter your MCP URL, `https://your-prose-instance.com/mcp`, and leave the OAuth client fields empty.
+3. Claude opens Prose: sign in (password or passkey) and choose **Allow** on the consent screen.
+
+Requirements and behavior:
+
+- Your Prose must be reachable from the internet over **HTTPS**: Claude calls it from Anthropic's
+  servers, not from your computer. A `localhost` Prose can't be a claude.ai connector.
+- The connector acts as the user who allowed it (admin or writer), with the same reach as that user's
+  API token: every MCP tool and the REST API.
+- Each connection appears under **System → API Tokens** with a *Connector* badge. **Revoke** ends it
+  immediately; Claude has to be authorized again. A connection unused for 30 days expires.
+- Claude Code can use the same flow: `claude mcp add --transport http prose https://your-prose-instance.com/mcp`
+  with no `--header`, then run `/mcp` and choose **Authenticate**.
+
+How it works: an unauthenticated request to `/mcp` gets a `401` whose `WWW-Authenticate` header points at
+`/.well-known/oauth-protected-resource/mcp`; that names Prose as the authorization server, whose metadata at
+`/.well-known/oauth-authorization-server` lists the endpoints. Clients identify themselves with a Client ID
+Metadata Document or register through `/oauth/register`, and every authorization uses PKCE (S256). Details
+are in `docs/architecture/mcp-and-api.md`.
+
+The rest of this guide sets up clients with a personal API token instead.
+
 ## 1. Generate an API Token
 
 1. Sign in to your Prose admin panel
@@ -53,8 +82,8 @@ token, then fully quit and reopen Claude Desktop. The Prose tools appear under t
 
 **Troubleshooting:** Claude Desktop writes each server's log to `~/Library/Logs/Claude/mcp-server-prose.log`
 (macOS) or `%APPDATA%\Claude\logs\mcp-server-prose.log` (Windows). A `401` means the token is wrong or
-revoked. If `mcp-remote` then tries to open a browser for OAuth, cancel it and fix the token. Prose
-doesn't use OAuth.
+revoked. On a `401`, `mcp-remote` falls back to OAuth and opens a browser at your Prose sign-in; either
+fix the token, or sign in and allow access to use OAuth instead.
 
 ## 3. Configure Claude Code
 
@@ -190,10 +219,15 @@ All content is provided as **markdown** and automatically converted to HTML for 
 - Revoked tokens immediately lose access
 - Each token tracks its last usage time and IP address
 - Admin users can see all tokens; writers see only their own
+- Connections made through OAuth (claude.ai connectors) are listed here too, with a *Connector* badge.
+  Their access token lasts an hour and is renewed with a refresh token that expires after 30 days
+  unused; revoking the row ends both
 
 ## 8. Production Notes
 
-- **Rate limiting:** The MCP endpoint allows 60 requests per minute per IP
+- **Rate limiting:** The MCP endpoint allows 60 requests per minute per token, and 300 per minute per IP
+  across all tokens (claude.ai connectors all call from Anthropic's IPs). Requests without a token are
+  limited to 60 per minute per IP
 - **Transport:** `/mcp` is a stateless Streamable HTTP endpoint that answers with plain JSON. `POST` carries JSON-RPC messages (notifications are acknowledged with `202 Accepted`), `GET` returns `405` because there is no server-initiated event stream, and `DELETE` is accepted as a no-op. Clients must send `Content-Type: application/json` and an `Accept` header that includes `application/json`
 - **Request size:** MCP request bodies are capped at 16 MB (`Mcp::SessionsController::MAX_REQUEST_BYTES`). Base64 inflates files by a third, so uploaded images can be up to roughly 12 MB
 - **File uploads:** If behind nginx, you may need to increase `client_max_body_size` for base64 image uploads

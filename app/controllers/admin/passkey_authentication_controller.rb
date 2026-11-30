@@ -26,7 +26,7 @@ module Admin
 
       start_session(passkey.user, ip_address: request.remote_ip, user_agent: request.user_agent)
 
-      render json: { redirect_url: admin_root_path }
+      render json: { redirect_url: after_authentication_path || admin_root_path }
     rescue WebAuthn::Error, ActiveRecord::RecordNotFound, TypeError, NoMethodError => e
       render json: { error: e.message }, status: :unprocessable_entity
     end

@@ -1,0 +1,35 @@
+<% content_for(:title, "#{t('.title')} — #{site_name}") %>
+
+<div class="space-y-6 rounded-lg border border-gray-200 bg-white p-6">
+  <div>
+    <h2 class="text-lg font-semibold text-gray-900"><%= t(".heading", client: @client.name) %></h2>
+    <p class="mt-2 text-sm text-gray-600"><%= t(".body", client: @client.name, site: site_name) %></p>
+  </div>
+
+  <dl class="space-y-2 text-sm">
+    <div>
+      <dt class="text-gray-500"><%= t(".signed_in_as") %></dt>
+      <dd class="font-medium text-gray-900"><%= current_user.email %></dd>
+    </div>
+    <div>
+      <dt class="text-gray-500"><%= t(".redirects_to") %></dt>
+      <dd class="font-mono text-gray-900 break-all"><%= URI.parse(@redirect_uri).host %></dd>
+    </div>
+  </dl>
+
+  <% if @client.loopback_only? %>
+    <p class="rounded-md bg-yellow-50 p-3 text-sm text-yellow-800"><%= t(".loopback_warning") %></p>
+  <% end %>
+
+  <p class="text-xs text-gray-500"><%= t(".revoke_hint") %></p>
+
+  <%= form_with url: oauth_authorization_path, method: :post, class: "flex gap-3" do %>
+    <% @authorization_params.each do |name, value| %>
+      <%= hidden_field_tag name, value, id: nil %>
+    <% end %>
+    <%= button_tag t(".deny"), name: "decision", value: "deny",
+          class: admin_button_classes(variant: :outline, size: :sm, extra: "flex-1 justify-center cursor-pointer") %>
+    <%= button_tag t(".allow"), name: "decision", value: "allow",
+          class: admin_button_classes(size: :sm, extra: "flex-1 justify-center cursor-pointer") %>
+  <% end %>
+</div>

@@ -126,6 +126,8 @@ en:
       membership_tier: "Membership tier"
       navigation_item: "Navigation item"
       newsletter: "Newsletter"
+      oauth_authorization_code: "OAuth authorization code"
+      oauth_client: "OAuth client"
       page: "Page"
       passkey: "Passkey"
       post: "Post"
@@ -143,6 +145,11 @@ en:
       api_token:
         name: "Name"
         token_digest: "Token digest"
+        expires_at: "Expires at"
+        oauth_client: "OAuth client"
+        refresh_token_digest: "Refresh token digest"
+        refresh_token_expires_at: "Refresh token expires at"
+        resource: "Resource"
         token_prefix: "Token prefix"
         user: "User"
       category:
@@ -202,6 +209,18 @@ en:
         preheader_text: "Preheader text"
         scheduled_for: "Scheduled for"
         user: "User"
+      oauth_authorization_code:
+        code_challenge: "Code challenge"
+        code_digest: "Code digest"
+        expires_at: "Expires at"
+        oauth_client: "OAuth client"
+        redirect_uri: "Redirect URI"
+        user: "User"
+      oauth_client:
+        client_id: "Client ID"
+        name: "Name"
+        redirect_uris: "Redirect URIs"
+        registration_type: "Registration type"
       page:
         title: "Title"
         slug: "Slug"
@@ -570,6 +589,22 @@ en:
     create_html: "Create \"%{label}\""
 
   # Admin views
+  oauth:
+    authorizations:
+      new:
+        title: "Allow access"
+        heading: "Allow %{client} to access your blog?"
+        body: "%{client} will be able to read, create, edit, publish and delete posts on %{site} as you, and upload files."
+        signed_in_as: "Signed in as"
+        redirects_to: "You'll be sent back to"
+        loopback_warning: "This app only returns to an address on your own computer. Allow it only if you started this connection from an app running on this computer."
+        revoke_hint: "You can disconnect it at any time under API Tokens."
+        allow: "Allow"
+        deny: "Deny"
+      error:
+        title: "This connection request can't be used"
+        invalid_client: "The app asking for access isn't recognized, or its details couldn't be loaded. Start the connection again from the app."
+        invalid_redirect_uri: "The app asked to return to an address it didn't register. Start the connection again from the app."
   admin:
     sessions:
       new:
@@ -907,6 +942,8 @@ en:
         revoke: "Revoke"
         revoke_confirm: "Revoke this token? Any applications using it will lose access."
         no_tokens: "No API tokens yet. Create one to connect Claude Desktop or other MCP clients."
+        connector: "Connector"
+        expired: "Expired"
     webhooks:
       index:
         title: "Webhooks"
