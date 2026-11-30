@@ -58,6 +58,13 @@ module Authentication
     Session.active.includes(:user).find_by(token: token)
   end
 
+  # Where to go after signing in: a local path saved before sending the user to
+  # sign in (the OAuth consent screen does this), or nil for the default.
+  def after_authentication_path
+    return_to = session.delete(:return_to_after_authenticating)
+    return_to if return_to.is_a?(String) && return_to.start_with?("/") && !return_to.start_with?("//", "/\\")
+  end
+
   def redirect_to_login
     if User.none?
       redirect_to new_admin_setup_path

@@ -1,0 +1,9 @@
+<%# Badge for a token's state. Locals: token, extra_classes (optional). %>
+<% extra = local_assigns[:extra_classes] %>
+<% if token.revoked? %>
+  <%= status_badge(t('shared.revoked'), color_class: [ extra, "bg-red-100 text-red-800" ].compact.join(" "), size: :sm) %>
+<% elsif token.expired? %>
+  <%= status_badge(t('admin.api_tokens.index.expired'), color_class: [ extra, "bg-gray-100 text-gray-700" ].compact.join(" "), size: :sm) %>
+<% else %>
+  <%= status_badge(t('shared.active'), color_class: [ extra, "bg-green-100 text-green-800" ].compact.join(" "), size: :sm) %>
+<% end %>

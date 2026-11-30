@@ -2,7 +2,9 @@ module Api
   module V1
     class BaseController < ActionController::API
       # Declared before the token check so unauthenticated requests are throttled too.
-      rate_limit to: 60, within: 1.minute
+      # Per token, with a looser per-IP limit behind it (see Mcp::SessionsController).
+      rate_limit to: Api::TokenAuthenticatable::RATE_LIMIT_PER_TOKEN, within: 1.minute, by: -> { api_rate_limit_key }, name: "token"
+      rate_limit to: Api::TokenAuthenticatable::RATE_LIMIT_PER_IP, within: 1.minute, name: "ip"
 
       include Api::TokenAuthenticatable
       include Mcp::ContentLookup

@@ -38,6 +38,10 @@ default: &default
     args: [ "monthly" ]
     schedule: "0 8 1 * *" # the 1st of each month at 08:00
 
+  oauth_cleanup:
+    class: OauthCleanupJob
+    schedule: every day at 4am
+
 development:
   <<: *default
 

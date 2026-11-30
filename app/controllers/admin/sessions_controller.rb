@@ -13,7 +13,7 @@ module Admin
 
       if user
         start_session(user, ip_address: request.remote_ip, user_agent: request.user_agent)
-        redirect_to admin_root_path, notice: t("flash.admin.sessions.signed_in")
+        redirect_to after_authentication_path || admin_root_path, notice: t("flash.admin.sessions.signed_in")
       else
         flash.now[:alert] = t("flash.admin.sessions.invalid_credentials")
         render :new, status: :unprocessable_entity
