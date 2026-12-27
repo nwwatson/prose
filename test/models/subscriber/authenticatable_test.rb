@@ -28,23 +28,23 @@ class Subscriber::AuthenticatableTest < ActiveSupport::TestCase
     assert_not subscriber.auth_token_expired?
   end
 
-  test "consume_auth_token! with valid token returns true and clears token" do
+  test "consume_sign_in_token! with valid token returns true and clears token" do
     subscriber = subscribers(:with_token)
-    result = subscriber.consume_auth_token!("valid_test_token_123")
+    result = subscriber.consume_sign_in_token!(subscriber.sign_in_token)
     assert result
     assert_nil subscriber.reload.auth_token
     assert_nil subscriber.auth_token_sent_at
   end
 
-  test "consume_auth_token! with wrong token returns false" do
+  test "consume_sign_in_token! with wrong token returns false" do
     subscriber = subscribers(:with_token)
-    result = subscriber.consume_auth_token!("wrong_token")
+    result = subscriber.consume_sign_in_token!("wrong_token")
     assert_not result
   end
 
-  test "consume_auth_token! with expired token returns false" do
+  test "consume_sign_in_token! with expired token returns false" do
     subscriber = subscribers(:expired_token)
-    result = subscriber.consume_auth_token!("expired_token_456")
+    result = subscriber.consume_sign_in_token!(subscriber.sign_in_token)
     assert_not result
   end
 
@@ -54,5 +54,34 @@ class Subscriber::AuthenticatableTest < ActiveSupport::TestCase
 
   test "auth_token_expired? returns false when token is fresh" do
     assert_not subscribers(:with_token).auth_token_expired?
+  end
+
+  test "a sign-in token works once" do
+    subscriber = subscribers(:confirmed)
+    token = subscriber.generate_auth_token!
+
+    assert subscriber.consume_sign_in_token!(token)
+    assert_nil Subscriber.find_by_sign_in_token(token)
+  end
+
+  test "a new sign-in token replaces the previous one" do
+    subscriber = subscribers(:confirmed)
+    first = subscriber.generate_auth_token!
+    second = subscriber.generate_auth_token!
+
+    assert_nil Subscriber.find_by_sign_in_token(first)
+    assert_equal subscriber, Subscriber.find_by_sign_in_token(second)
+  end
+
+  test "a sign-in token expires" do
+    token = subscribers(:confirmed).generate_auth_token!
+
+    travel Subscriber::TOKEN_EXPIRY + 1.minute do
+      assert_nil Subscriber.find_by_sign_in_token(token)
+    end
+  end
+
+  test "the stored auth_token is not a sign-in token" do
+    assert_nil Subscriber.find_by_sign_in_token(subscribers(:with_token).auth_token)
   end
 end
