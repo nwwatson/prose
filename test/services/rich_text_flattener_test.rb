@@ -19,6 +19,12 @@ class RichTextFlattenerTest < ActiveSupport::TestCase
     ].join, html
   end
 
+  test "an X post saved with another kind of url is left out" do
+    @x_post.update_column(:url, "https://example.com/1")
+
+    assert_equal "", flatten(content(attachment(@x_post)), wrap: true)
+  end
+
   test "an uncaptioned image falls back to its filename for alt text" do
     assert_equal %(<img src="/files/cat.gif" alt="cat.gif">), flatten(content(attachment(@image)), wrap: false)
   end

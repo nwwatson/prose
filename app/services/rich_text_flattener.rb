@@ -35,7 +35,9 @@ class RichTextFlattener
     case attachable
     when ActiveStorage::Blob
       blob_element(attachment, attachable)
-    when XPost, YouTubeVideo
+    when XPost
+      attachable.linkable? ? helpers.link_to(attachable.url, attachable.url) : ""
+    when YouTubeVideo
       helpers.link_to(attachable.url, attachable.url)
     else
       ERB::Util.html_escape(attachment.to_plain_text)

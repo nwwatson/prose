@@ -71,6 +71,28 @@ class Admin::XPostsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Could not process X post URL", response.parsed_body["error"]
   end
 
+  test "create rejects a url that is not an X post" do
+    sign_in_as(:writer)
+
+    assert_no_difference "XPost.count" do
+      post "/admin/x_posts", params: { url: "https://example.com/jane/status/1" }, as: :json
+    end
+
+    assert_response :unprocessable_entity
+    assert_equal "Could not process X post URL", response.parsed_body["error"]
+  end
+
+  test "create links to the post when there is no embed html" do
+    sign_in_as(:writer)
+
+    stub_oembed_fetch({}) do
+      post "/admin/x_posts", params: { url: "https://x.com/jane/status/4" }, as: :json
+    end
+
+    assert_response :success
+    assert_includes response.parsed_body["html"], %(<a href="https://x.com/jane/status/4">)
+  end
+
   test "create reports validation errors" do
     sign_in_as(:admin)
     invalid = XPost.new
