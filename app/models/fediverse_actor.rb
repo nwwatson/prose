@@ -55,7 +55,7 @@ class FediverseActor < ApplicationRecord
     return identity if identity
 
     transaction do
-      website = profile_url.to_s.match?(%r{\Ahttps?://}) ? profile_url : nil
+      website = profile_url if profile_url.to_s.match?(Identity::Profileable::WEBSITE_URL)
       update!(identity: Identity.create!(name: display_name.truncate(100), website_url: website))
     end
     identity

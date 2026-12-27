@@ -16,7 +16,8 @@ class Comment < ApplicationRecord
   scope :pending_moderation, -> { where(approved: false) }
   scope :recent, -> { order(created_at: :desc) }
 
-  after_create_commit :emit_created_webhook
+  # A comment held for moderation announces itself through #approve! instead.
+  after_create_commit :emit_created_webhook, if: :approved?
 
   # Replies received from the fediverse carry the remote Note's id.
   def federated?
@@ -32,6 +33,7 @@ class Comment < ApplicationRecord
 
     update!(approved: true)
     WebhookDispatcher.deliver("comment.approved") { Webhooks::CommentSerializer.call(self) }
+    notify_parent_comment_author
   end
 
   private

@@ -25,8 +25,11 @@ module Comment::Notifiable
     self.class.notification_verifier.generate(id, expires_in: NOTIFICATION_TOKEN_EXPIRY)
   end
 
-  # Whether the author of the parent comment should be emailed about this reply.
+  # Whether the author of the parent comment should be emailed about this reply. A reply
+  # held for moderation waits until it is approved.
   def reply_notifiable?
+    return false unless approved?
+
     parent = parent_comment
     return false unless parent&.notify_on_reply?
     return false if parent.deleted? || parent.identity_id == identity_id

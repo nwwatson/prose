@@ -14,7 +14,10 @@ module Webhooks
 
     def verify_signature
       verification_key = ENV["SENDGRID_WEBHOOK_VERIFICATION_KEY"]
-      return if verification_key.blank?
+      if verification_key.blank?
+        Rails.logger.warn("[SendGrid Webhook] Event refused: SENDGRID_WEBHOOK_VERIFICATION_KEY is not set")
+        return head :unauthorized
+      end
 
       public_key = SendGrid::EventWebhook.new
       ec_public_key = public_key.convert_public_key_to_ecdsa(verification_key)

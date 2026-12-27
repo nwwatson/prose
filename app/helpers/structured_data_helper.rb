@@ -35,7 +35,7 @@ module StructuredDataHelper
       url: author_url(handle: identity.handle)
     }
     data[:description] = strip_tags(identity.bio_html).truncate(160) if identity.bio.present?
-    data[:sameAs] = [ identity.website_url, identity.twitter_url, identity.github_url ].compact if identity.has_social_links?
+    data[:sameAs] = [ identity.website_link, identity.twitter_url, identity.github_url ].compact if identity.has_social_links?
 
     json_ld_tag(data)
   end

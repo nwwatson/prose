@@ -90,4 +90,18 @@ class Identity::ProfileableTest < ActiveSupport::TestCase
     assert_includes identities_with_handles, identities(:admin_identity)
     assert_includes identities_with_handles, identities(:writer_identity)
   end
+
+  test "website_url must be an http(s) URL as a whole" do
+    identity = identities(:admin_identity)
+
+    [ "mailto:a@b.c?x=https://example.com", "see https://example.com", "https://example.com\nmore" ].each do |url|
+      identity.website_url = url
+      assert_not identity.valid?, url
+      assert_nil identity.website_link, url
+    end
+
+    identity.website_url = " https://example.com/about?x=1#me "
+    assert identity.valid?
+    assert_equal "https://example.com/about?x=1#me", identity.website_link
+  end
 end
