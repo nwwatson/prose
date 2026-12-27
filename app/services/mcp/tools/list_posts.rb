@@ -18,7 +18,7 @@ module Mcp
 
       class << self
         def call(server_context:, **params)
-          result = Mcp::PostListQuery.call(params)
+          result = Mcp::PostListQuery.call(params, user: server_context[:user])
 
           success({
             posts: result.posts.map { |post| Mcp::PostSerializer.call(post) },

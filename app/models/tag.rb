@@ -8,7 +8,7 @@ class Tag < ApplicationRecord
 
   slugged_from :name, uniquify: false, to_param: true
 
-  def self.post_counts
-    PostTag.group(:tag_id).count
+  def self.post_counts(posts = Post.all)
+    PostTag.where(post_id: posts.select(:id)).group(:tag_id).count
   end
 end

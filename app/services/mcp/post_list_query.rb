@@ -1,6 +1,6 @@
 module Mcp
   # Filtered, paginated post listing shared by the `list_posts` MCP tool and
-  # `GET /api/v1/posts`. An unknown category or tag filter matches no posts
+  # `GET /api/v1/posts`, limited to the posts +user+ may change. An unknown category or tag filter matches no posts
   # rather than being ignored.
   class PostListQuery
     include Mcp::ContentLookup
@@ -10,11 +10,12 @@ module Mcp
 
     Result = Data.define(:posts, :total, :page, :per_page)
 
-    def self.call(filters = {})
-      new(filters).call
+    def self.call(filters = {}, user:)
+      new(filters, user: user).call
     end
 
-    def initialize(filters = {})
+    def initialize(filters = {}, user:)
+      @user = user
       @filters = filters.to_h.symbolize_keys
     end
 
@@ -28,10 +29,10 @@ module Mcp
 
     private
 
-    attr_reader :filters
+    attr_reader :filters, :user
 
     def filtered_scope
-      posts = Post.for_listing.includes(:tags)
+      posts = Post.editable_by(user).for_listing.includes(:tags)
       posts = posts.where(status: filters[:status]) if filters[:status].present?
 
       if filters[:category].present?

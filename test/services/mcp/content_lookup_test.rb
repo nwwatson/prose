@@ -12,18 +12,18 @@ class Mcp::ContentLookupTest < ActiveSupport::TestCase
 
   test "find_post finds by slug" do
     post = posts(:published_post)
-    assert_equal post, @lookup.find_post(post.slug)
+    assert_equal post, @lookup.find_post(post.slug, user: users(:admin))
   end
 
   test "find_post finds by numeric id, given as integer or string" do
     post = posts(:published_post)
-    assert_equal post, @lookup.find_post(post.id)
-    assert_equal post, @lookup.find_post(post.id.to_s)
+    assert_equal post, @lookup.find_post(post.id, user: users(:admin))
+    assert_equal post, @lookup.find_post(post.id.to_s, user: users(:admin))
   end
 
   test "find_post raises RecordNotFound for an unknown slug or id" do
-    assert_raises(ActiveRecord::RecordNotFound) { @lookup.find_post("no-such-post") }
-    assert_raises(ActiveRecord::RecordNotFound) { @lookup.find_post("999999999") }
+    assert_raises(ActiveRecord::RecordNotFound) { @lookup.find_post("no-such-post", user: users(:admin)) }
+    assert_raises(ActiveRecord::RecordNotFound) { @lookup.find_post("999999999", user: users(:admin)) }
   end
 
   test "find_category matches name first, then slug" do

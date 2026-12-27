@@ -9,7 +9,7 @@ module Mcp
 
       class << self
         def call(server_context:, **_params)
-          success({ categories: Mcp::CategorySerializer.all })
+          success({ categories: Mcp::CategorySerializer.all(user: server_context[:user]) })
         end
       end
     end

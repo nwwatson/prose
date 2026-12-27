@@ -2,7 +2,7 @@ module Api
   module V1
     class TagsController < Api::V1::BaseController
       def index
-        render json: { tags: Mcp::TagSerializer.all }
+        render json: { tags: Mcp::TagSerializer.all(user: Current.user) }
       end
 
       def create

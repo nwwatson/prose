@@ -12,7 +12,7 @@ module Mcp
 
       class << self
         def call(server_context:, identifier:)
-          with_post(identifier) do |post|
+          with_post(identifier, server_context) do |post|
             post.publish!
 
             success(Mcp::PostSerializer.call(post.reload))

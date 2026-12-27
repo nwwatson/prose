@@ -23,8 +23,8 @@ class PostViewsQuery
       .count
   end
 
-  def top_posts(limit: 10, since: 30.days.ago)
-    Post.joins(:post_views)
+  def top_posts(limit: 10, since: 30.days.ago, posts: Post.all)
+    posts.joins(:post_views)
       .where(post_views: { created_at: since.. })
       .group("posts.id")
       .order("COUNT(post_views.id) DESC")
@@ -42,8 +42,8 @@ class PostViewsQuery
     super(@relation, :created_at, period: period)
   end
 
-  def top_posts_by_engagement(limit: 10, since: 30.days.ago)
-    Post.published
+  def top_posts_by_engagement(limit: 10, since: 30.days.ago, posts: Post.all)
+    posts.published
       .joins(:post_views)
       .where(post_views: { created_at: since.. })
       .group("posts.id")

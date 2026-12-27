@@ -1,5 +1,7 @@
 module Admin
   class CategoriesController < BaseController
+    before_action :require_admin
+
     include Admin::CrudResource
     crud_resource Category
 

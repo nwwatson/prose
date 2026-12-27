@@ -13,6 +13,13 @@ The editor's two oEmbed attachment controllers (`Admin::XPostsController`, `Admi
 
 Index status filters go through `Admin::BaseController#filter_by_status(scope, allowed, value: params[:status])`, which applies the named model scope only for whitelisted values (a Hash maps a param value to a differently named scope, as comments' `pending` does). Never pass a status param straight to `where`. API token visibility (admins see all, writers their own) is `ApiToken.visible_to(user)`.
 
+## Roles
+Admins can do everything. Writers change only their own posts.
+
+`Post.editable_by(user)` is the one definition of that rule: every post for an admin, `user`'s own for a writer. Every lookup of a post in the admin, the REST API and MCP starts from it, so another author's post is a 404 (an MCP error result), the same as one that doesn't exist. `Admin::PostsController#set_post`, `Admin::PostScoped` (versions, post dashboard, AI) and `Mcp::ContentLookup#find_post` already do; never look a post up with a bare `Post.find_by!` in a new admin page or tool. The dashboard and growth pages show site-wide totals, but their post lists take `posts: Post.editable_by(current_user)`, because each row links to a page a writer can only open for their own posts.
+
+These controllers are admin-only (`before_action :require_admin`, declared before anything that loads a record): settings, newsletter settings, categories, membership tiers, memberships (including comps), revenue, navigation, webhooks and exports. Hide their links with `current_user.admin?` (`layouts/_admin_sidebar_content`). Everything else in the admin (pages, comments, newsletters, subscribers, labels, segments, mailing lists, growth, traffic, own profile, passkeys and tokens) is open to writers. `test/integration/writer_permissions_test.rb` covers both lists.
+
 ## Admin Settings & Masked Secrets
 `Admin::SettingsController` and `Admin::NewsletterSettingsController` share their `edit`/`update` actions via the `Admin::SiteSettingsResource` concern (`app/controllers/concerns/admin/site_settings_resource.rb`); each controller only defines `site_setting_params`, `redirect_path`, and `notice_key`. The `SiteSetting::MaskedSecrets` concern (`app/models/site_setting/masked_secrets.rb`) owns the "••••••••" placeholder mask for encrypted keys (`SECRET_ATTRIBUTES`): `assign_attributes_ignoring_mask(attrs)` drops any secret attribute whose submitted value is still the mask (leaving the stored key unchanged), while a blank value still clears it; `masked_value_for(attribute)` is what views call to render the mask (or "") for a password field's current value.
 

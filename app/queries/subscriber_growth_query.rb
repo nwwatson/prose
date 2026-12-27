@@ -29,8 +29,8 @@ class SubscriberGrowthQuery
     monthly.transform_values { |count| running += count }
   end
 
-  def top_posts_by_subscribers(limit: 10)
-    Post.published
+  def top_posts_by_subscribers(limit: 10, posts: Post.all)
+    posts.published
       .joins(:attributed_subscribers)
       .where.not(attributed_subscribers: { confirmed_at: nil })
       .group("posts.id")
