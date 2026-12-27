@@ -1461,6 +1461,7 @@ en:
       deleted: "Comment deleted."
       cannot_edit: "This comment can no longer be edited."
       cannot_delete: "You cannot delete this comment."
+    rate_limited: "Too many attempts. Please try again in a few minutes."
     comment_notifications:
       unsubscribed: "You will no longer receive reply notifications for this comment."
       invalid_link: "Invalid or expired notification link."

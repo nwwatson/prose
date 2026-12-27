@@ -2,6 +2,9 @@ module Admin
   class PasskeyAuthenticationController < ApplicationController
     layout "admin_auth"
 
+    rate_limit to: 20, within: 3.minutes,
+      with: -> { render json: { error: t("flash.rate_limited") }, status: :too_many_requests }
+
     def options
       options = WebAuthn::Credential.options_for_get
       session[:webauthn_authentication_challenge] = options.challenge

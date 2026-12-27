@@ -1456,6 +1456,7 @@ es:
       deleted: "Comentario eliminado."
       cannot_edit: "Este comentario ya no se puede editar."
       cannot_delete: "No puedes eliminar este comentario."
+    rate_limited: "Demasiados intentos. Inténtalo de nuevo en unos minutos."
     comment_notifications:
       unsubscribed: "Ya no recibirás notificaciones de respuestas para este comentario."
       invalid_link: "Enlace de notificación inválido o expirado."
