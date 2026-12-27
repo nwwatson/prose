@@ -68,6 +68,7 @@ env:
     # AWS_ENDPOINT: https://your-endpoint.com  # For S3-compatible services
     # WEBAUTHN_ORIGIN: "https://yourdomain.com"
     # WEBAUTHN_RP_ID: yourdomain.com
+    # SENDGRID_WEBHOOK_VERIFICATION_KEY: your-verification-key  # Needed for SendGrid open/click tracking
     # Number of Solid Queue worker processes, 3 threads each (default: 1)
     # JOB_CONCURRENCY: 3
     # Set number of cores available to the application on each server (default: 1).

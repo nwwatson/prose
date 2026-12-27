@@ -329,6 +329,7 @@ Turn on **Admin → Settings → Fediverse** to let Mastodon, Threads, and other
 | `JOB_CONCURRENCY` | No | `1` | Number of Solid Queue worker processes (each runs 3 threads, see `config/queue.yml`) |
 | `WEBAUTHN_ORIGIN` | No | `http://localhost:3000` | Full origin URL for passkey/WebAuthn verification |
 | `WEBAUTHN_RP_ID` | No | `localhost` | Relying Party ID for passkeys (usually your domain) |
+| `SENDGRID_WEBHOOK_VERIFICATION_KEY` | With SendGrid | — | Verification key of SendGrid's signed Event Webhook. Events are refused (401) without it, so open and click tracking stays off |
 | `RAILS_LOG_LEVEL` | No | `info` | Log verbosity (`debug`, `info`, `warn`, `error`) |
 
 ### Updating

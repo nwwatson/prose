@@ -1188,7 +1188,7 @@ en:
         sendgrid_api_key: "SendGrid API Key"
         sendgrid_help_html: "Required when using SendGrid. Get your API key from <strong>Settings &rarr; API Keys</strong> in your SendGrid dashboard."
         webhook_url: "Webhook URL:"
-        webhook_description: "To enable open/click tracking, configure the SendGrid Event Webhook to POST to:"
+        webhook_description: "To enable open/click tracking, turn on SendGrid's signed Event Webhook, set SENDGRID_WEBHOOK_VERIFICATION_KEY to its verification key, and have it POST to:"
         save_settings: "Save settings"
         errors_prevented:
           one: "1 error prevented settings from being saved:"

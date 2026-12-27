@@ -1184,7 +1184,7 @@ es:
         sendgrid_api_key: "Clave de API de SendGrid"
         sendgrid_help_html: "Requerida cuando se usa SendGrid. Obtén tu clave de API en <strong>Configuración &rarr; Claves de API</strong> en tu panel de SendGrid."
         webhook_url: "URL del webhook:"
-        webhook_description: "Para habilitar el seguimiento de aperturas y clics, configura el Event Webhook de SendGrid para hacer POST a:"
+        webhook_description: "Para habilitar el seguimiento de aperturas y clics, activa el Event Webhook firmado de SendGrid, asigna su clave de verificación a SENDGRID_WEBHOOK_VERIFICATION_KEY y haz que envíe POST a:"
         save_settings: "Guardar configuración"
         errors_prevented:
           one: "1 error impidió que la configuración se guardara:"
