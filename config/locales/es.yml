@@ -539,6 +539,12 @@ es:
         label: "Sin correos de publicaciones"
         hint: "Deja de recibir avisos de nuevas publicaciones. Seguirás recibiendo los boletines."
   
+  comment_notifications:
+    show:
+      title: "Dejar de recibir respuestas"
+      confirm_message: "¿Dejar de recibir correos sobre respuestas a tu comentario en \"%{post_title}\"?"
+      stop_emails: "Sí, dejar de recibirlos"
+
   unsubscribes:
     show:
       title: "Cancelar suscripción"

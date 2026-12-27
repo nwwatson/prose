@@ -178,4 +178,15 @@ class CommentTest < ActiveSupport::TestCase
       comment.approve!
     end
   end
+
+  test "a comment held for moderation enqueues nothing until it is approved" do
+    comments(:top_level).update!(notify_on_reply: true)
+    reply = nil
+
+    assert_no_enqueued_jobs(only: [ DeliverWebhookJob, CommentReplyNotificationJob ]) do
+      reply = Comment.create!(post: posts(:published_post), identity: identities(:admin_identity), parent_comment: comments(:top_level), body: "Held", approved: false)
+    end
+
+    assert_enqueued_with(job: CommentReplyNotificationJob, args: [ reply ]) { reply.approve! }
+  end
 end

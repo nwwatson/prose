@@ -542,6 +542,12 @@ en:
         label: "No post emails"
         hint: "Stop emails about new posts. You'll still get newsletters."
   
+  comment_notifications:
+    show:
+      title: "Stop reply emails"
+      confirm_message: "Stop emails about replies to your comment on \"%{post_title}\"?"
+      stop_emails: "Yes, stop them"
+
   unsubscribes:
     show:
       title: "Unsubscribe"

@@ -17,4 +17,20 @@ class CommentNotificationsControllerTest < ActionDispatch::IntegrationTest
     delete comment_notification_path(token: "invalid")
     assert_redirected_to root_path
   end
+
+  test "GET with valid token asks before changing anything" do
+    comment = comments(:top_level)
+    comment.update!(notify_on_reply: true)
+
+    get comment_notification_path(token: comment.notification_token)
+
+    assert_response :success
+    assert_select "form[action='/comment_notification'] input[name='token']"
+    assert comment.reload.notify_on_reply?
+  end
+
+  test "GET with invalid token redirects to root" do
+    get comment_notification_path(token: "invalid")
+    assert_redirected_to root_path
+  end
 end
