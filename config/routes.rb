@@ -62,7 +62,7 @@ Rails.application.routes.draw do
   resource :handle_availability, only: [ :show ]
   resource :unsubscribe, only: [ :show, :create ]
   resource :email_preferences, only: [ :show, :update ], path: "email-preferences"
-  resource :comment_notification, only: [ :destroy ]
+  resource :comment_notification, only: [ :show, :destroy ]
   resource :reading_list, only: [ :show ], path: "reading-list", controller: "reading_list" do
     resources :posts, only: [ :index ], controller: "reading_list_posts"
     resources :items, only: [ :create, :destroy ], controller: "reading_list_items", param: :post_id

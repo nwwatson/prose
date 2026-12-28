@@ -84,7 +84,6 @@ class ActionDispatch::IntegrationTest
   end
 
   def sign_in_subscriber(subscriber)
-    subscriber.generate_auth_token!
-    get subscriber_session_path(token: subscriber.auth_token)
+    get subscriber_session_path(token: subscriber.generate_auth_token!)
   end
 end

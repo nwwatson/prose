@@ -38,8 +38,8 @@
         <% if @identity.has_social_links? %>
           <span class="post-meta__separator">&middot;</span>
           <div class="author-profile__social-links">
-            <% if @identity.website_url.present? %>
-              <%= link_to @identity.website_url.sub(%r{\Ahttps?://}, ""), @identity.website_url,
+            <% if @identity.website_link.present? %>
+              <%= link_to @identity.website_link.sub(%r{\Ahttps?://}, ""), @identity.website_link,
                     class: "author-profile__social-link", target: "_blank", rel: "noopener" %>
             <% end %>
             <% if @identity.twitter_url.present? %>

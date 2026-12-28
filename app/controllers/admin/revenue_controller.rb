@@ -2,6 +2,7 @@ module Admin
   class RevenueController < BaseController
     include Admin::AnalyticsRangeable
 
+    before_action :require_admin
     before_action :require_payments_configured
 
     ALLOWED_RANGES = %w[7d 30d 90d all].freeze

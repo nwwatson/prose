@@ -24,7 +24,13 @@ curl https://your-prose-instance.com/api/v1/posts \
 Requests without a valid, non-revoked token receive `401 Unauthorized` with `{ "error": "..." }` and a
 `WWW-Authenticate: Bearer resource_metadata="https://your-prose-instance.com/.well-known/oauth-protected-resource"`
 header. Access tokens issued through OAuth (see the OAuth section of [mcp_setup.md](mcp_setup.md)) work
-here too. The API is rate limited at 60 requests per minute per token, and 300 per minute per client IP.
+here too.
+
+A token acts as the user who created it. An admin's token works on every post. A writer's token works
+only on that writer's own posts: lists and post counts cover only those, and any other post is `404 Not
+Found`.
+
+The API is rate limited at 60 requests per minute per token, and 300 per minute per client IP.
 
 ## 3. Endpoints
 

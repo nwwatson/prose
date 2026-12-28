@@ -1,5 +1,7 @@
 module Admin
   class SettingsController < BaseController
+    before_action :require_admin
+
     include SiteSettingsResource
 
     private

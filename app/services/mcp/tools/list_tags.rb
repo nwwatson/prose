@@ -9,7 +9,7 @@ module Mcp
 
       class << self
         def call(server_context:, **_params)
-          success({ tags: Mcp::TagSerializer.all })
+          success({ tags: Mcp::TagSerializer.all(user: server_context[:user]) })
         end
       end
     end

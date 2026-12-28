@@ -42,8 +42,8 @@
             <% if identity.has_social_links? %>
               <span>&middot;</span>
               <div class="author-card__social-links">
-                <% if identity.website_url.present? %>
-                  <%= link_to t('authors.index.website'), identity.website_url, class: "author-card__social-link", target: "_blank", rel: "noopener" %>
+                <% if identity.website_link.present? %>
+                  <%= link_to t('authors.index.website'), identity.website_link, class: "author-card__social-link", target: "_blank", rel: "noopener" %>
                 <% end %>
                 <% if identity.twitter_url.present? %>
                   <%= link_to "X", identity.twitter_url, class: "author-card__social-link", target: "_blank", rel: "noopener" %>

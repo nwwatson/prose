@@ -13,8 +13,8 @@ class AdminMobileTest < ApplicationSystemTestCase
       find("button[data-action='click->admin-sidebar#open']").click
       assert_selector "[data-admin-sidebar-target='sidebar'].translate-x-0"
 
-      # Close via backdrop
-      find("[data-admin-sidebar-target='backdrop']").click
+      # Close via backdrop, right of its center, which the open sidebar covers
+      find("[data-admin-sidebar-target='backdrop']").click(x: 150, y: 0)
       assert_selector "[data-admin-sidebar-target='sidebar'].-translate-x-full"
     end
   end

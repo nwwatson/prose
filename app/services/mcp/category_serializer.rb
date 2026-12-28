@@ -2,8 +2,8 @@ module Mcp
   # Category JSON shared by MCP and the REST API. `detailed: false` is the
   # summary shape embedded in site info.
   class CategorySerializer
-    def self.all(detailed: true)
-      post_counts = Category.post_counts
+    def self.all(user:, detailed: true)
+      post_counts = Category.post_counts(Post.editable_by(user))
       Category.ordered.map { |category| call(category, post_count: post_counts.fetch(category.id, 0), detailed: detailed) }
     end
 

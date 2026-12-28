@@ -8,7 +8,8 @@ class SubscriberMailerTest < ActionMailer::TestCase
 
     assert_equal "Confirm your subscription to #{SiteSetting.current.site_name}", mail.subject
     assert_equal [ subscriber.email ], mail.to
-    assert_includes mail.body.encoded, subscriber.auth_token
+    token = mail.body.encoded[/token=([^"\s]+)/, 1]
+    assert_equal subscriber, Subscriber.find_by_sign_in_token(CGI.unescape(token))
   end
 
   test "confirmation email uses branding colors" do
@@ -29,7 +30,8 @@ class SubscriberMailerTest < ActionMailer::TestCase
 
     assert_equal "Sign in to #{SiteSetting.current.site_name}", mail.subject
     assert_equal [ subscriber.email ], mail.to
-    assert_includes mail.body.encoded, subscriber.auth_token
+    token = mail.body.encoded[/token=([^"\s]+)/, 1]
+    assert_equal subscriber, Subscriber.find_by_sign_in_token(CGI.unescape(token))
   end
 
   test "magic_link email uses branding colors" do

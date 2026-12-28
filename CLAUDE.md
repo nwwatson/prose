@@ -108,6 +108,7 @@ Details: `docs/architecture/javascript.md`, `docs/architecture/css.md`, `docs/ar
 - Never interpolate a secret into JavaScript or use inline `onclick`; `_reveal_secret` copies from the DOM.
 
 ### Admin indexes
+- Find posts in the admin, REST API and MCP through `Post.editable_by(user)` (all for an admin, their own for a writer), never a bare `Post.find_by!`. Settings, categories, memberships and revenue controllers are `require_admin`. See `docs/architecture/controllers.md`.
 - Status filters go through `Admin::BaseController#filter_by_status` with a whitelist — never pass a status param to `where`.
 - Paginated scopes need a unique tie-breaker (`id`) in their order. A total shown beside a paginated list comes from the unpaginated source. Render `admin/shared/_pagination` outside the empty-state conditional. Test emptiness with `@records.load.any?`.
 

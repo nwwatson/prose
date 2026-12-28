@@ -14,7 +14,7 @@ module Mcp
 
       class << self
         def call(server_context:, identifier:)
-          with_post(identifier) do |post|
+          with_post(identifier, server_context) do |post|
             success(Mcp::PostSerializer.call(post, include_content: true))
           end
         end

@@ -2,6 +2,9 @@ module Admin
   class SessionsController < ApplicationController
     layout "admin_auth"
 
+    rate_limit to: 10, within: 3.minutes, only: :create,
+      with: -> { redirect_to new_admin_session_path, alert: t("flash.rate_limited") }
+
     before_action :redirect_to_setup, only: [ :new, :create ]
     before_action :redirect_if_signed_in, only: [ :new, :create ]
 

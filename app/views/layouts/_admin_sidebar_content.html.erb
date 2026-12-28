@@ -40,13 +40,13 @@
         <%= admin_nav_link t('layouts.admin.segments'), admin_segments_path, icon: "funnel" %>
         <%= admin_nav_link t('layouts.admin.mailing_lists'), admin_mailing_lists_path, icon: "inbox" %>
         <%= admin_nav_link t('layouts.admin.newsletters'), admin_newsletters_path, icon: "envelope" %>
-        <%= admin_nav_link t('layouts.admin.newsletter_settings'), edit_admin_newsletter_settings_path, icon: "adjustments" %>
+        <%= admin_nav_link t('layouts.admin.newsletter_settings'), edit_admin_newsletter_settings_path, icon: "adjustments" if current_user.admin? %>
         <%= admin_nav_link t('layouts.admin.growth'), admin_growth_path, icon: "trending-up" %>
         <%= admin_nav_link t('layouts.admin.traffic'), admin_traffic_path, icon: "chart-bar" %>
       </div>
     </div>
 
-    <% if payments_configured? %>
+    <% if current_user.admin? && payments_configured? %>
       <div class="pt-4">
         <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400"><%= t('layouts.admin.memberships') %></p>
         <div class="mt-2 space-y-1">
@@ -61,7 +61,7 @@
       <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400"><%= t('layouts.admin.system') %></p>
       <div class="mt-2 space-y-1">
         <%= admin_nav_link t('layouts.admin.profile'), edit_admin_profile_path, icon: "user-circle" %>
-        <%= admin_nav_link t('layouts.admin.settings'), edit_admin_settings_path, icon: "cog" %>
+        <%= admin_nav_link t('layouts.admin.settings'), edit_admin_settings_path, icon: "cog" if current_user.admin? %>
         <%= admin_nav_link t('layouts.admin.navigation'), admin_navigation_items_path, icon: "bars-3" if current_user.admin? %>
         <%= admin_nav_link t('layouts.admin.passkeys'), admin_passkeys_path, icon: "finger-print" %>
         <%= admin_nav_link t('layouts.admin.api_tokens'), admin_api_tokens_path, icon: "key" %>

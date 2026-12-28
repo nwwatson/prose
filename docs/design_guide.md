@@ -83,7 +83,7 @@ Shared concerns can expose a class macro with options, as `Sluggable` (`slugged_
 
 ### 2.2 Identity and roles
 
-`Identity` is the person: name, handle, profile, comments, loves and reading list. `User` (admin staff, password and passkeys) and `Subscriber` (readers, magic links) each `belong_to :identity` through `IdentityBacked`. A single site has no accounts or tenants. Staff roles are the `User` enum `admin`/`writer`; controllers enforce them with `before_action :require_admin` and similar checks in `Authorization`.
+`Identity` is the person: name, handle, profile, comments, loves and reading list. `User` (admin staff, password and passkeys) and `Subscriber` (readers, magic links) each `belong_to :identity` through `IdentityBacked`. A single site has no accounts or tenants. Staff roles are the `User` enum `admin`/`writer`; controllers enforce them with `before_action :require_admin` from `Authorization`, and find posts through `Post.editable_by(user)`. See "Roles" in `docs/architecture/controllers.md`.
 
 ### 2.3 Current attributes for request context
 

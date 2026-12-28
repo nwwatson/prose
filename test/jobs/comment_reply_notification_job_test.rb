@@ -55,4 +55,14 @@ class CommentReplyNotificationJobTest < ActiveJob::TestCase
       CommentReplyNotificationJob.perform_now(reply)
     end
   end
+
+  test "does not send when the reply is not approved" do
+    reply = comments(:reply)
+    reply.parent_comment.update!(notify_on_reply: true)
+    reply.update!(approved: false)
+
+    assert_no_emails do
+      CommentReplyNotificationJob.perform_now(reply)
+    end
+  end
 end

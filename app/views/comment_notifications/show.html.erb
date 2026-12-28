@@ -1,0 +1,18 @@
+<% content_for(:title, t('comment_notifications.show.title')) %>
+
+<div class="narrow-page narrow-page--centered">
+  <h1 class="narrow-page__heading"><%= t('comment_notifications.show.title') %></h1>
+  <p class="narrow-page__message">
+    <%= t('comment_notifications.show.confirm_message', post_title: @comment.post.title) %>
+  </p>
+
+  <%= form_with url: comment_notification_path, method: :delete, class: "unsubscribe-page__action" do |f| %>
+    <%= hidden_field_tag :token, params[:token] %>
+    <%= f.submit t('comment_notifications.show.stop_emails'),
+          class: "btn btn--danger" %>
+  <% end %>
+
+  <p class="unsubscribe-page__cancel">
+    <%= link_to t('shared.cancel'), root_path, class: "text-link--muted" %>
+  </p>
+</div>

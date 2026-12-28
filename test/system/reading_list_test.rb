@@ -45,8 +45,7 @@ class ReadingListTest < ApplicationSystemTestCase
     find("button.bookmark-btn[data-bookmark-post-id-value='#{saved.id}']").click
     assert_equal [ saved.id ], stored_ids
 
-    subscriber.generate_auth_token!
-    visit subscriber_session_path(token: subscriber.auth_token)
+    visit subscriber_session_path(token: subscriber.generate_auth_token!)
 
     assert_selector "button.bookmark-btn--saved[data-bookmark-post-id-value='#{saved.id}']"
     assert_eventually { identity.reading_list_post_ids == [ saved.id ] }

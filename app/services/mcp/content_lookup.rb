@@ -4,9 +4,11 @@ module Mcp
   module ContentLookup
     private
 
-    def find_post(identifier)
+    # Only finds posts +user+ may change; any other is RecordNotFound.
+    def find_post(identifier, user:)
       identifier = identifier.to_s
-      identifier.match?(/\A\d+\z/) ? Post.find(identifier) : Post.find_by!(slug: identifier)
+      posts = Post.editable_by(user)
+      identifier.match?(/\A\d+\z/) ? posts.find(identifier) : posts.find_by!(slug: identifier)
     end
 
     def find_category(name_or_slug)
