@@ -13,7 +13,7 @@ module Mcp
 
       class << self
         def call(server_context:, identifier:, published_at:)
-          with_post(identifier) do |post|
+          with_post(identifier, server_context) do |post|
             time = Time.iso8601(published_at)
             post.schedule!(time)
 

@@ -9,7 +9,7 @@ module Admin
     private
 
     def set_post
-      @post = Post.find_by!(slug: params[:post_id])
+      @post = Post.editable_by(current_user).find_by!(slug: params[:post_id])
     end
   end
 end

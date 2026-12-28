@@ -8,7 +8,7 @@ module Admin
     before_action :load_editor_options, only: [ :new, :create, :edit, :update ]
 
     def index
-      @posts = filter_by_status(Post.for_listing, %w[published scheduled draft])
+      @posts = filter_by_status(Post.editable_by(current_user).for_listing, %w[published scheduled draft])
 
       @posts = @posts.search(params[:search]) if params[:search].present?
 
@@ -55,7 +55,8 @@ module Admin
     private
 
     def set_post
-      scope = action_name.in?(%w[edit preview]) ? Post.includes(:user, :category, :tags) : Post
+      scope = Post.editable_by(current_user)
+      scope = scope.includes(:user, :category, :tags) if action_name.in?(%w[edit preview])
       @post = scope.find_by!(slug: params[:id])
     end
 

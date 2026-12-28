@@ -22,6 +22,11 @@ curl https://your-prose-instance.com/api/v1/posts \
 ```
 
 Requests without a valid, non-revoked token receive `401 Unauthorized` with `{ "error": "..." }`.
+
+A token acts as the user who created it. An admin's token works on every post. A writer's token works
+only on that writer's own posts: lists and post counts cover only those, and any other post is `404 Not
+Found`.
+
 The API is rate limited at 60 requests per minute per client IP.
 
 ## 3. Endpoints

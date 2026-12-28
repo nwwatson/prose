@@ -20,7 +20,7 @@ module Mcp
 
       class << self
         def call(server_context:, identifier:, **params)
-          with_post(identifier) do |post|
+          with_post(identifier, server_context) do |post|
             post = Mcp::PostWriter.update(post: post, attrs: params)
 
             success(Mcp::PostSerializer.call(post, include_content: true))

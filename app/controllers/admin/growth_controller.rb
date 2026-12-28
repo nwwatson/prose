@@ -14,7 +14,7 @@ module Admin
       @new_subscribers = query.new_subscribers(since: since)
       @monthly_data = query.growth_by_month(since: since)
       @cumulative_data = query.cumulative_by_month(since: since)
-      @top_posts = query.top_posts_by_subscribers(limit: 10)
+      @top_posts = query.top_posts_by_subscribers(limit: 10, posts: Post.editable_by(current_user))
       @latest_post_data = query.most_recent_post_subscribers
     end
   end

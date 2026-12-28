@@ -190,6 +190,8 @@ All content is provided as **markdown** and automatically converted to HTML for 
 - Revoked tokens immediately lose access
 - Each token tracks its last usage time and IP address
 - Admin users can see all tokens; writers see only their own
+- A token acts as the user who created it: an admin's works on every post, a writer's only on their own.
+  Lists and post counts cover only those posts, and any other post is reported as not found
 
 ## 8. Production Notes
 

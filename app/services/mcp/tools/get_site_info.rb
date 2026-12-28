@@ -9,7 +9,7 @@ module Mcp
 
       class << self
         def call(server_context:, **_params)
-          success(Mcp::SiteInfo.call)
+          success(Mcp::SiteInfo.call(user: server_context[:user]))
         end
       end
     end

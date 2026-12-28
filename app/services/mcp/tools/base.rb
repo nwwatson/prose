@@ -6,8 +6,8 @@ module Mcp
 
         private
 
-        def with_post(identifier)
-          post = find_post(identifier)
+        def with_post(identifier, server_context)
+          post = find_post(identifier, user: server_context[:user])
           yield post
         rescue ActiveRecord::RecordNotFound
           failure("Post not found: #{identifier}")

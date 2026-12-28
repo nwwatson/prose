@@ -3,6 +3,8 @@ module Admin
   # before Stripe keys are added, since saving a tier is what triggers the
   # initial sync (see MembershipTier::Syncable).
   class MembershipTiersController < BaseController
+    before_action :require_admin
+
     include Admin::CrudResource
     crud_resource MembershipTier, as: :tier
 

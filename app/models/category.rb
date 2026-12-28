@@ -9,7 +9,7 @@ class Category < ApplicationRecord
 
   scope :ordered, -> { order(:position) }
 
-  def self.post_counts
-    Post.where.not(category_id: nil).group(:category_id).count
+  def self.post_counts(posts = Post.all)
+    posts.where.not(category_id: nil).group(:category_id).count
   end
 end

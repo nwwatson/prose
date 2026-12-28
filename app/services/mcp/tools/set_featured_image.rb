@@ -15,7 +15,7 @@ module Mcp
 
       class << self
         def call(server_context:, identifier:, filename:, data:, **params)
-          with_post(identifier) do |post|
+          with_post(identifier, server_context) do |post|
             io, content_type = decode_upload(data: data, filename: filename, content_type: params[:content_type])
 
             post.featured_image.attach(
