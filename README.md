@@ -6,7 +6,7 @@ A self-hosted blogging platform built with Ruby on Rails 8.1 and the Solid stack
 
 - **Writing & Editing** — Rich text with [Lexxy](https://github.com/basecamp/lexxy), autosave, post scheduling, featured posts
 - **AI Assistant** — Chat (proofread, critique, brainstorm), SEO/social metadata generation, featured image generation (Gemini/OpenAI), streaming responses
-- **MCP Server** — [Model Context Protocol](https://modelcontextprotocol.io) endpoint for managing posts, categories, tags, and assets from Claude Desktop, Claude Code, or any MCP client
+- **MCP Server** — [Model Context Protocol](https://modelcontextprotocol.io) endpoint for managing posts, categories, tags, and assets from Claude (as a claude.ai connector, signed in with OAuth), Claude Code, or any MCP client
 - **REST API** — Versioned JSON API at `/api/v1/` for posts, categories, tags, site info, and assets, sharing the same bearer token as MCP
 - **Webhooks** — HMAC-signed outbound webhooks for post, subscriber, and comment events, with retries, a delivery log, and auto-disable on repeated failure
 - **Fediverse (ActivityPub)** — Opt-in federation: Mastodon and other fediverse users can follow the site as `@blog@yourdomain`, get new posts in their feeds, like them, and reply — replies arrive as comments held for moderation
@@ -82,6 +82,10 @@ bin/importmap audit    # JS dependency audit
 Prose exposes a [Model Context Protocol](https://modelcontextprotocol.io) server at `/mcp`, allowing AI assistants to manage your blog programmatically. See [docs/mcp_setup.md](docs/mcp_setup.md) for the full setup guide.
 
 ### Quick Start
+
+**claude.ai connector (web, desktop and mobile):** in Claude, open **Settings → Connectors → Add custom connector** and enter `https://your-domain.com/mcp`. Claude sends you to your Prose sign-in and a consent screen; no token to copy. Your Prose must be reachable from the internet over HTTPS.
+
+**With an API token:**
 
 1. Generate an API token from **Admin > System > API Tokens**
 2. Connect your client:

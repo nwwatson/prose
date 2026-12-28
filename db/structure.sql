@@ -88,12 +88,34 @@ CREATE UNIQUE INDEX "index_subscribers_on_auth_token" ON "subscribers" ("auth_to
 CREATE INDEX "index_subscribers_on_identity_id" ON "subscribers" ("identity_id") /*application='Prose'*/;
 CREATE INDEX "index_subscribers_on_source_post_id" ON "subscribers" ("source_post_id") /*application='Prose'*/;
 CREATE INDEX "index_subscribers_on_email_frequency" ON "subscribers" ("email_frequency") /*application='Prose'*/;
-CREATE TABLE IF NOT EXISTS "api_tokens" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "name" varchar NOT NULL, "token_digest" varchar NOT NULL, "token_prefix" varchar NOT NULL, "last_used_at" datetime(6), "last_used_ip" varchar, "revoked_at" datetime(6), "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_f16b5e0447"
+CREATE TABLE IF NOT EXISTS "oauth_clients" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "client_id" varchar NOT NULL, "name" varchar NOT NULL, "redirect_uris" json DEFAULT '[]' NOT NULL, "registration_type" integer DEFAULT 0 NOT NULL, "metadata_fetched_at" datetime(6), "last_used_at" datetime(6), "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL);
+CREATE UNIQUE INDEX "index_oauth_clients_on_client_id" ON "oauth_clients" ("client_id") /*application='Prose'*/;
+CREATE TABLE IF NOT EXISTS "api_tokens" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "name" varchar NOT NULL, "token_digest" varchar NOT NULL, "token_prefix" varchar NOT NULL, "last_used_at" datetime(6), "last_used_ip" varchar, "revoked_at" datetime(6), "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, "oauth_client_id" integer, "expires_at" datetime(6) /*application='Prose'*/, "refresh_token_digest" varchar /*application='Prose'*/, "refresh_token_expires_at" datetime(6) /*application='Prose'*/, "resource" varchar /*application='Prose'*/, CONSTRAINT "fk_rails_f16b5e0447"
 FOREIGN KEY ("user_id")
   REFERENCES "users" ("id")
+, CONSTRAINT "fk_rails_7d3d3df8bd"
+FOREIGN KEY ("oauth_client_id")
+  REFERENCES "oauth_clients" ("id")
 );
 CREATE INDEX "index_api_tokens_on_user_id" ON "api_tokens" ("user_id") /*application='Prose'*/;
 CREATE UNIQUE INDEX "index_api_tokens_on_token_digest" ON "api_tokens" ("token_digest") /*application='Prose'*/;
+CREATE INDEX "index_api_tokens_on_oauth_client_id" ON "api_tokens" ("oauth_client_id") /*application='Prose'*/;
+CREATE UNIQUE INDEX "index_api_tokens_on_refresh_token_digest" ON "api_tokens" ("refresh_token_digest") /*application='Prose'*/;
+CREATE TABLE IF NOT EXISTS "oauth_authorization_codes" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "oauth_client_id" integer NOT NULL, "user_id" integer NOT NULL, "code_digest" varchar NOT NULL, "redirect_uri" varchar NOT NULL, "code_challenge" varchar NOT NULL, "resource" varchar, "expires_at" datetime(6) NOT NULL, "used_at" datetime(6), "api_token_id" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_46f7342106"
+FOREIGN KEY ("oauth_client_id")
+  REFERENCES "oauth_clients" ("id")
+, CONSTRAINT "fk_rails_2df019e87a"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+, CONSTRAINT "fk_rails_9fd4d94a46"
+FOREIGN KEY ("api_token_id")
+  REFERENCES "api_tokens" ("id")
+ ON DELETE SET NULL);
+CREATE INDEX "index_oauth_authorization_codes_on_oauth_client_id" ON "oauth_authorization_codes" ("oauth_client_id") /*application='Prose'*/;
+CREATE INDEX "index_oauth_authorization_codes_on_user_id" ON "oauth_authorization_codes" ("user_id") /*application='Prose'*/;
+CREATE INDEX "index_oauth_authorization_codes_on_api_token_id" ON "oauth_authorization_codes" ("api_token_id") /*application='Prose'*/;
+CREATE UNIQUE INDEX "index_oauth_authorization_codes_on_code_digest" ON "oauth_authorization_codes" ("code_digest") /*application='Prose'*/;
+CREATE INDEX "index_oauth_authorization_codes_on_expires_at" ON "oauth_authorization_codes" ("expires_at") /*application='Prose'*/;
 CREATE VIRTUAL TABLE posts_fts USING fts5(
   title,
   subtitle,
@@ -316,6 +338,9 @@ CREATE INDEX "index_ruby_llm_usages_on_status" ON "ruby_llm_usages" ("status") /
 CREATE INDEX "index_ruby_llm_usages_on_owner" ON "ruby_llm_usages" ("owner_type", "owner_id") /*application='Prose'*/;
 CREATE INDEX "index_ruby_llm_usages_on_workflow_id" ON "ruby_llm_usages" ("workflow_id") /*application='Prose'*/;
 INSERT INTO "schema_migrations" (version) VALUES
+('20261130223702'),
+('20261130223700'),
+('20261130223659'),
 ('20261126000000'),
 ('20261125200000'),
 ('20261125170000'),

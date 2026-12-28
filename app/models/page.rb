@@ -16,7 +16,7 @@ class Page < ApplicationRecord
   RESERVED_SLUGS = %w[
     admin posts authors categories tags subscriptions feed sitemap robots up mcp
     api activitypub cable rails memberships handle unsubscribe webhooks
-    reading-list email-preferences
+    reading-list email-preferences oauth
   ].freeze
 
   validates :slug, exclusion: { in: RESERVED_SLUGS }

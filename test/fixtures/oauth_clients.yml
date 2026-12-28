@@ -1,0 +1,15 @@
+claude:
+  client_id: dcr_claude_client_id
+  name: Claude
+  redirect_uris: [ "https://claude.ai/api/mcp/auth_callback" ]
+  registration_type: 0
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>
+
+local_cli:
+  client_id: dcr_local_cli_client_id
+  name: Local CLI
+  redirect_uris: [ "http://127.0.0.1/callback" ]
+  registration_type: 0
+  created_at: <%= 2.days.ago %>
+  updated_at: <%= 2.days.ago %>

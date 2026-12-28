@@ -99,4 +99,16 @@ class Admin::ApiTokensControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
     assert_not token.reload.revoked?
   end
+
+  test "connector grants are labelled and show as expired once the refresh token runs out" do
+    grant, = ApiToken.issue_oauth_grant!(user: users(:admin), client: oauth_clients(:claude), resource: nil)
+    grant.update_columns(refresh_token_expires_at: 1.minute.ago)
+    sign_in_as(:admin)
+
+    get admin_api_tokens_path
+
+    assert_response :success
+    assert_select "td", text: /Claude\s+#{I18n.t("admin.api_tokens.index.connector")}/
+    assert_select "td span", text: I18n.t("admin.api_tokens.index.expired")
+  end
 end

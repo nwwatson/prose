@@ -2,6 +2,18 @@ Rails.application.routes.draw do
   # MCP endpoint for Claude Desktop integration
   match "mcp", to: "mcp/sessions#handle", via: %i[get post delete]
 
+  # OAuth 2.1 for MCP clients such as claude.ai connectors (see docs/mcp_setup.md)
+  get ".well-known/oauth-authorization-server", to: "oauth/metadata#authorization_server",
+    as: :oauth_authorization_server_metadata, format: false
+  get ".well-known/oauth-protected-resource(/*resource_path)", to: "oauth/metadata#protected_resource",
+    as: :oauth_protected_resource_metadata, format: false
+  namespace :oauth do
+    post "register", to: "registrations#create", as: :registration
+    get "authorize", to: "authorizations#new", as: :authorization
+    post "authorize", to: "authorizations#create"
+    post "token", to: "tokens#create", as: :token
+  end
+
   # REST API
   namespace :api do
     namespace :v1 do

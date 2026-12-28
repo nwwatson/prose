@@ -1,7 +1,10 @@
 module Mcp
   class SessionsController < ActionController::API
     # Declared before the token check so unauthenticated requests are throttled too.
-    rate_limit to: 60, within: 1.minute
+    # Per token, so connector traffic arriving from one shared IP gets a bucket per
+    # grant; the looser per-IP limit stops made-up tokens from dodging it.
+    rate_limit to: Api::TokenAuthenticatable::RATE_LIMIT_PER_TOKEN, within: 1.minute, by: -> { api_rate_limit_key }, name: "token"
+    rate_limit to: Api::TokenAuthenticatable::RATE_LIMIT_PER_IP, within: 1.minute, name: "ip"
 
     include Api::TokenAuthenticatable
 
@@ -56,6 +59,10 @@ module Mcp
           }
         )
       )
+    end
+
+    def protected_resource_metadata_url
+      oauth_protected_resource_metadata_url(resource_path: "mcp")
     end
 
     def render_unauthorized(message)

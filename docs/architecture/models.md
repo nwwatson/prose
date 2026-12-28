@@ -41,6 +41,10 @@ app/models/site_setting/localization.rb  # module SiteSetting::Localization (i18
 app/models/identity/handleable.rb    # module Identity::Handleable (handle validation/normalization)
 app/models/identity/profileable.rb   # module Identity::Profileable (avatar, bio, social links)
 app/models/api_token.rb              # Token generation, digest lookup, revocation
+app/models/api_token/oauth_grant.rb  # module ApiToken::OauthGrant (OAuth access + refresh token on one row, rotation)
+app/models/oauth_client.rb           # OAuth client: dynamic registration or cached metadata document
+app/models/oauth_client/redirect_uris.rb # module OauthClient::RedirectUris (https/loopback rules, port-agnostic loopback match)
+app/models/oauth_authorization_code.rb # Single-use PKCE-bound authorization code (digest only)
 app/models/passkey.rb                # WebAuthn passkey credentials for admin sign-in
 app/models/subscriber_label.rb       # Labels for subscriber segmentation (name, color)
 app/models/subscriber_labeling.rb    # Join model: subscribers ↔ subscriber_labels
